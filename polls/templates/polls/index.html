@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Polls</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5eee6;
+            color: #3e2723;
+            margin: 40px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #5d4037;
+            text-align: center;
+        }
+
+        h2 {
+            color: #6d4c41;
+        }
+
+        nav {
+            background-color: #795548;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav p {
+            color: white;
+            display: inline;
+            margin-right: 15px;
+        }
+
+        nav form {
+            display: inline;
+        }
+
+        nav button {
+            background-color: #5d4037;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        nav button:hover {
+            background-color: #3e2723;
+        }
+
+        .poll-list {
+            padding-left: 20px;
+        }
+
+        .poll-list li {
+            background-color: #f5eee6;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .poll-list a {
+            color: #795548;
+            text-decoration: none;
+        }
+
+        .poll-list a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to Coffee Polls</h1>
+
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <p>Logged in as: {{ user.username }}</p>
+
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+        </nav>
+
+        <h2>Latest Polls</h2>
+
+        {% if latest_questions %}
+
+            <ul class="poll-list">
+                {% for question in latest_questions %}
+                    <li>
+                        <a href="{% url 'detail' question.id %}">
+                            {{ question.question_text }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+
+            <p>No polls are available.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

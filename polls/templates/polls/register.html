@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Coffee Polls</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5eee6;
+            color: #3e2723;
+            margin: 40px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #5d4037;
+        }
+
+        nav {
+            background-color: #795548;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav p {
+            color: white;
+            display: inline;
+            margin-right: 15px;
+        }
+
+        nav form {
+            display: inline;
+        }
+
+        button {
+            background-color: #795548;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5d4037;
+        }
+
+        nav button {
+            background-color: #5d4037;
+            padding: 8px 12px;
+        }
+
+        a {
+            color: #795548;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            max-width: 100%;
+        }
+
+        .errorlist {
+            color: #b71c1c;
+        }
+
+        .helptext {
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="{% url 'index' %}">Home</a>
+
+        {% if user.is_authenticated %}
+
+            <p>Logged in as: {{ user.username }}</p>
+
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+    </nav>
+
+    <h1>Create an Account</h1>
+
+    <p>Register to vote and comment on our coffee polls!</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+    <p>
+        <a href="{% url 'index' %}">Back to Homepage</a>
+    </p>
+
+</div>
+
+</body>
+</html>
