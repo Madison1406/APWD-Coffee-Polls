@@ -147,3 +147,7 @@ The following features were tested:
 
 Screenshots were taken during testing to provide
 evidence that the application works correctly.
+
+## GitHub
+
+[GitHub Repository](https://github.com/Madison1406/APWD-Coffee-Polls)
